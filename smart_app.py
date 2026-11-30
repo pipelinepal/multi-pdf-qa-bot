@@ -3,8 +3,11 @@ import requests
 import math
 from pypdf import PdfReader
 
-with open("key.txt") as f:
-    key = f.read().strip()
+try:
+    key = st.secrets["GEMINI_API_KEY"]
+except Exception:
+    with open("key.txt") as f:
+        key = f.read().strip()
 
 url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent"
 embed_url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:embedContent"
